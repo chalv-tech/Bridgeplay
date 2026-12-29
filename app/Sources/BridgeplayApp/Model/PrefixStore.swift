@@ -386,7 +386,10 @@ enum PrefixStore {
 
 
     static func arch(of prefix: WinePrefix) -> PrefixArch? {
-        let dll = prefix.pfx.appending(path: "drive_c/windows/system32/ntdll.dll")
+        peArch(at: prefix.pfx.appending(path: "drive_c/windows/system32/ntdll.dll"))
+    }
+
+    static func peArch(at dll: URL) -> PrefixArch? {
         guard let handle = try? FileHandle(forReadingFrom: dll) else { return nil }
         defer { try? handle.close() }
 

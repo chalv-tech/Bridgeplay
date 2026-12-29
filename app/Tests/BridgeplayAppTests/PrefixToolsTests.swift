@@ -644,7 +644,10 @@ struct PrefixToolsTests {
         // The first-launch notice uses osascript too, but as a notification, not an alert. The
         // rebuild failure alert, the rebuild prompt and the anti-cheat prompt carry their own gates.
         #expect(source.ranges(of: "display alert").count == 3, "an alert bypasses show_alert")
-        #expect(source.ranges(of: "osascript").count == 6)
+        #expect(source.ranges(of: "osascript").count == 7)
+        let mode = try #require(source.range(of: #"if [ "$app_id:$verb" = 990080:waitforexitandrun ]; then"#))
+        let chooser = try #require(source.range(of: "\n    arcane_choose\n"))
+        #expect(mode.upperBound < chooser.lowerBound)
         let anticheat = try #require(source.range(of: "kernel_anticheat_notice() {\n"))
         #expect(source[anticheat.upperBound...].hasPrefix(#"  [ "$verb" = waitforexitandrun ] || return 0"#))
         let rebuild = try #require(source.range(of: "rebuild_prefix() {"))

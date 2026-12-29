@@ -401,6 +401,13 @@ struct RoadmapSnapshots {
 
     // MARK: Wave 2
 
+    @Test func arcaneMP() async throws {
+        let library = SteamLibrary(root: URL.temporaryDirectory)
+        let prefix = WinePrefix(appID: ArcaneMP.appID, name: "Hogwarts Legacy", library: library, lastUsed: nil)
+        let game = InstalledGame(prefix: prefix, hasPrefix: true, record: nil, backendFile: nil, installedIn: library)
+        try await render(ArcaneMPView(game: game), "arcanemp", size: CGSize(width: 500, height: 450))
+    }
+
     @Test func games() async throws {
         let fixture = try Fixture()
         defer { fixture.remove() }

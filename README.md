@@ -23,6 +23,8 @@
   <img src="docs/readme/bento-v5.png" alt="What Bridgeplay does: plays inside Mac Steam, experimental frame generation, DLSS answered by MetalFX, DirectX 12 on Metal, any controller, full Retina one switch away, guided install" width="100%">
 </p>
 
+> **Experimental ArcaneMP branch** · For Hogwarts Legacy, build this branch and open the game in Bridgeplay’s Games page. The [setup guide and test record](docs/ARCANEMP.md) cover the official client import, single-player and multiplayer modes, and the M4 Pro preset. The upstream installer below does not contain these changes.
+
 ## What it does
 
 | | |

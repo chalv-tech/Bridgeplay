@@ -3586,6 +3586,98 @@
         }
       }
     },
+    "Apply M4 Pro Preset" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applica profilo M4 Pro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применить профиль M4 Pro"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用 M4 Pro 预设"
+          }
+        }
+      }
+    },
+    "ArcaneMP & Graphics…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ArcaneMP e grafica…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ArcaneMP и графика…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ArcaneMP 与图形设置…"
+          }
+        }
+      }
+    },
+    "ArcaneMP is incomplete" : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ArcaneMP è incompleto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неполная установка ArcaneMP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ArcaneMP 安装不完整"
+          }
+        }
+      }
+    },
+    "ArcaneMP needs WineCX and D3DMetal" : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ArcaneMP richiede WineCX e D3DMetal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для ArcaneMP нужны WineCX и D3DMetal"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ArcaneMP 需要 WineCX 和 D3DMetal"
+          }
+        }
+      }
+    },
     "Asks for your Mac password." : {
       "localizations" : {
         "it" : {
@@ -6076,6 +6168,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请先选择其他默认引擎，再移除此版本。"
+          }
+        }
+      }
+    },
+    "Choose how to play Hogwarts Legacy." : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli come giocare a Hogwarts Legacy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите режим игры в Hogwarts Legacy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择《霍格沃茨之遗》的游戏模式。"
+          }
+        }
+      }
+    },
+    "Choose the official ArcaneMP ZIP or its extracted client folder." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli lo ZIP ufficiale di ArcaneMP o la cartella client estratta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите официальный ZIP-файл ArcaneMP или распакованную папку client."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择 ArcaneMP 官方 ZIP 文件或解压后的 client 文件夹。"
           }
         }
       }
@@ -10511,6 +10649,52 @@
         }
       }
     },
+    "Hogwarts Legacy" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hogwarts Legacy"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hogwarts Legacy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "霍格沃茨之遗"
+          }
+        }
+      }
+    },
+    "Hogwarts Legacy is missing" : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hogwarts Legacy non trovato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найдена игра Hogwarts Legacy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到《霍格沃茨之遗》"
+          }
+        }
+      }
+    },
     "How did %@ run?" : {
       "localizations" : {
         "it" : {
@@ -10749,6 +10933,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已忽略：%@"
+          }
+        }
+      }
+    },
+    "Import ArcaneMP…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa ArcaneMP…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортировать ArcaneMP…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导入 ArcaneMP…"
+          }
+        }
+      }
+    },
+    "Import the official ZIP or client folder from ArcaneMP Discord. The launcher updates its own copy. Previous builds are kept." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa lo ZIP ufficiale o la cartella client dal Discord di ArcaneMP. Il launcher aggiorna la propria copia. Le versioni precedenti vengono conservate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортируйте официальный ZIP или папку client из Discord ArcaneMP. Лаунчер обновляет свою копию. Предыдущие сборки сохраняются."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请导入 ArcaneMP Discord 发布的官方 ZIP 或 client 文件夹。启动器会更新自己的副本，并保留以前导入的版本。"
+          }
+        }
+      }
+    },
+    "Import the official client again in Bridgeplay > Games > Hogwarts Legacy." : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa di nuovo il client ufficiale in Bridgeplay > Giochi > Hogwarts Legacy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заново импортируйте официальный клиент в Bridgeplay > Игры > Hogwarts Legacy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在 Bridgeplay > 游戏 > 霍格沃茨之遗中重新导入官方客户端。"
           }
         }
       }
@@ -12719,6 +12971,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "缺少组件：%@。请运行 make app-payload，然后重新构建应用。"
+          }
+        }
+      }
+    },
+    "Missing or invalid client file: %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File del client mancante o non valido: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл клиента отсутствует или повреждён: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "客户端文件缺失或无效：%@"
           }
         }
       }
@@ -14757,6 +15031,28 @@
         }
       }
     },
+    "Open Steam and try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Steam e riprova."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте Steam и повторите попытку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请打开 Steam 并重试。"
+          }
+        }
+      }
+    },
     "Open Steam once so it can check. If macOS asks about Input Monitoring, click Allow." : {
       "localizations" : {
         "it" : {
@@ -15441,6 +15737,29 @@
         }
       }
     },
+    "Play ArcaneMP" : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gioca con ArcaneMP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Играть в ArcaneMP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启动 ArcaneMP"
+          }
+        }
+      }
+    },
     "Play DirectX 11 games without Rosetta. DirectX 12 games switch to WineCX automatically." : {
       "localizations" : {
         "it" : {
@@ -15463,6 +15782,29 @@
         }
       }
     },
+    "Play Single Player" : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gioca in singolo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Одиночная игра"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "单人游戏"
+          }
+        }
+      }
+    },
     "Play in Steam." : {
       "localizations" : {
         "it" : {
@@ -15481,6 +15823,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 Steam 中开始游戏。"
+          }
+        }
+      }
+    },
+    "Play single player through Steam first. ArcaneMP is experimental on Mac and requires WineCX and D3DMetal." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gioca prima in singolo tramite Steam. ArcaneMP è sperimentale su Mac e richiede WineCX e D3DMetal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала запустите одиночную игру через Steam. Поддержка ArcaneMP на Mac экспериментальная, нужны WineCX и D3DMetal."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先通过 Steam 启动单人游戏。Mac 上的 ArcaneMP 支持尚处于实验阶段，需要 WineCX 和 D3DMetal。"
+          }
+        }
+      }
+    },
+    "Play single player, save your graphics settings and quit the game first." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima gioca in singolo, salva le impostazioni grafiche ed esci dal gioco."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала запустите одиночную игру, сохраните настройки графики и выйдите из игры."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先启动单人游戏、保存图形设置并退出游戏。"
+          }
+        }
+      }
+    },
+    "Player Guide" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guida per i giocatori"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Руководство игрока"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩家指南"
           }
         }
       }
@@ -15999,6 +16407,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "画质"
+          }
+        }
+      }
+    },
+    "Quit Hogwarts Legacy and ArcaneMP first." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima chiudi Hogwarts Legacy e ArcaneMP."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала закройте Hogwarts Legacy и ArcaneMP."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先退出《霍格沃茨之遗》和 ArcaneMP。"
           }
         }
       }
@@ -19138,6 +19568,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设置 Bridgeplay ARM64 引擎"
+          }
+        }
+      }
+    },
+    "Set up WineCX and the Game Porting Toolkit in Bridgeplay, then select D3DMetal for Hogwarts Legacy." : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura WineCX e Game Porting Toolkit in Bridgeplay, poi scegli D3DMetal per Hogwarts Legacy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте WineCX и Game Porting Toolkit в Bridgeplay, затем выберите D3DMetal для Hogwarts Legacy."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Bridgeplay 中设置 WineCX 和 Game Porting Toolkit，然后为《霍格沃茨之遗》选择 D3DMetal。"
           }
         }
       }
@@ -22343,6 +22797,28 @@
         }
       }
     },
+    "Target 60 FPS on M4 Pro with lower shadows, fog and crowd density. Both modes share these settings. A backup stays beside the original." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punta a 60 FPS su M4 Pro riducendo ombre, nebbia e densità della folla. I due modi di gioco condividono le impostazioni. Una copia di backup rimane accanto al file originale."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для цели в 60 кадров/с на M4 Pro снижаются качество теней, тумана и плотность толпы. Настройки общие для обоих режимов. Резервная копия сохраняется рядом с оригиналом."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "降低阴影、雾效和人群密度，目标是在 M4 Pro 上达到 60 FPS。两种模式共用这些设置，备份保存在原文件旁。"
+          }
+        }
+      }
+    },
     "Task Manager" : {
       "localizations" : {
         "it" : {
@@ -25520,6 +25996,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "验证 CrossOver 许可证"
+          }
+        }
+      }
+    },
+    "Verify the game files in Steam and play single player first." : {
+      "comment" : "Run script dialog for Hogwarts Legacy.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica i file di gioco in Steam e avvia prima una partita in singolo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте файлы игры в Steam и сначала запустите одиночную игру."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先在 Steam 中验证游戏文件并启动单人游戏。"
           }
         }
       }

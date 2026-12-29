@@ -11,6 +11,7 @@ struct GamesView: View {
     @Environment(PrefixesModel.self) private var prefixes
     @State private var selection: InstalledGame.ID?
     @State private var search = ""
+    @State private var hogwarts: InstalledGame?
     @State private var sortOrder = [KeyPathComparator(\GameRow.lastLaunch, order: .reverse)]
     private var switcher: EngineSwitcher { .shared }
 
@@ -70,6 +71,7 @@ struct GamesView: View {
         .onAppear { followSelection() }
         .onChange(of: selection) { followSelection() }
         .onChange(of: games.games) { followSelection() }
+        .sheet(item: $hogwarts) { game in ArcaneMPView(game: game) }
         .prefixDialogs()
         .engineSwitchDialog()
     }
@@ -95,6 +97,7 @@ struct GamesView: View {
     }
 
     private func play(_ game: InstalledGame) {
+        if game.appID == ArcaneMP.appID { hogwarts = game; return }
         guard let url = GamesLibrary.playURL(game) else { return }
         NSWorkspace.shared.open(url)
     }
@@ -232,7 +235,12 @@ struct GamesView: View {
     @ViewBuilder
     private func actions(for game: InstalledGame) -> some View {
         let target = prefix(of: game)
-        Button("Play") { play(game) }
+        if game.appID == ArcaneMP.appID {
+            Button("Play Single Player") { NSWorkspace.shared.open(ArcaneMP.playURL(multiplayer: false)) }
+            Button("ArcaneMP & Graphics…") { play(game) }
+        } else {
+            Button("Play") { play(game) }
+        }
         // An existing override can always be removed, even for a native Mac game.
         let tools = switcher.allowsTool(game.appID) ? prefixes.tools : []
         if !tools.isEmpty || switcher.selectedTool(game.appID) != nil {

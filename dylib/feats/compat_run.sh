@@ -4858,6 +4858,68 @@ arm64_fallback() {
 mark "engine check"
 arm64_fallback "$@"
 
+# Keep the normal game target through engine selection, DX12 detection and bridge setup.
+# Only a real game launch can ask for the separate, user-installed client.
+arcane_choose() {
+  launch_step dialog
+  alert_language
+  arcane_mode=$(osascript - "$(alert_text "Choose how to play Hogwarts Legacy.")" \
+    "$(alert_text "Cancel")" "$(alert_text "Play Single Player")" "$(alert_text "Play ArcaneMP")" <<'APPLESCRIPT'
+on run argv
+  activate
+  set choices to {item 2 of argv, item 4 of argv, item 3 of argv}
+  set answer to display dialog (item 1 of argv) with title "Bridgeplay" buttons choices default button 3 cancel button 1
+  if button returned of answer is item 4 of argv then return "multi"
+  return "single"
+end run
+APPLESCRIPT
+  ) || arcane_mode=cancel
+}
+
+arcane_client() {
+  [ -f "$arcane_root/active" ] && [ ! -L "$arcane_root/active" ] || return 1
+  IFS= read -r arcane_id < "$arcane_root/active" || return 1
+  case "$arcane_id" in ''|*[!A-F0-9-]*) return 1 ;; esac
+  [ "${#arcane_id}" = 36 ] || return 1
+  arcane_dir="$arcane_root/$arcane_id"
+  [ -d "$arcane_dir" ] && [ ! -L "$arcane_dir" ] && [ -w "$arcane_dir" ] || return 1
+  for file in ArcaneMPLauncher.exe ArcaneMPClient.dll MafiaHubUpdater.exe cef_subprocess.exe fw_steam_api64.dll libcef.dll; do
+    if [ ! -f "$arcane_dir/$file" ] || [ ! -s "$arcane_dir/$file" ] || [ -L "$arcane_dir/$file" ]; then
+      echo "ArcaneMP: missing or invalid $file" >> "$log"
+      return 1
+    fi
+  done
+}
+
+# Steam may drop steam://run arguments. Offer the same choice on a plain Steam Play.
+arcane_mode=single
+if [ "$app_id:$verb" = 990080:waitforexitandrun ]; then
+  arcane_root="$HOME/Library/Application Support/ArcaneMP/Bridgeplay"
+  arcane_mode=""
+  for arg in "$@"; do
+    shift
+    case "$arg" in
+      -bridgeplay-arcanemp) arcane_mode=multi ;;
+      -bridgeplay-singleplayer) arcane_mode=single ;;
+      *) set -- "$@" "$arg" ;;
+    esac
+  done
+  if [ -z "$arcane_mode" ] && [ -f "$arcane_root/active" ]; then
+    arcane_choose
+    case "$arcane_mode" in single|multi) ;; *) trap - EXIT; exit 0 ;; esac
+  fi
+  if [ "$arcane_mode" = multi ]; then
+    if ! arcane_client; then
+      show_alert "ArcaneMP is incomplete" "Import the official client again in Bridgeplay > Games > Hogwarts Legacy."
+      exit 1
+    fi
+    if [ ! -f "$STEAM_COMPAT_INSTALL_PATH/Phoenix/Binaries/Win64/HogwartsLegacy.exe" ]; then
+      show_alert "Hogwarts Legacy is missing" "Verify the game files in Steam and play single player first."
+      exit 1
+    fi
+  fi
+fi
+
 mark "runner check"
 if [ -z "$np_build" ] || [ ! -d "$CX_ROOT/lib/wine" ]; then
   echo "=== build ${np_build:-(none recorded)} behind this compatibility tool is not set up, set it up in Bridgeplay ===" >> "$log" 2>&1 || true
@@ -6612,7 +6674,24 @@ if [ -n "$STEAM_DYLD_INSERT_LIBRARIES" ]; then
 else
   echo "=== client staged no overlay renderer, overlay disabled ===" >> "$log" 2>&1 || true
 fi
+if [ "$arcane_mode" = multi ]; then
+  if [ "$backend" != d3dmetal ] || [ ! -s "$prefix_steam/steamclient64.dll" ] \
+    || [ ! -s "$prefix_steam/steam.exe" ] || [ ! -s "$prefix_steam/lsteamclient.dll" ] \
+    || [ ! -s "$prefix_steam/lsteamclient.so" ]; then
+    show_alert "ArcaneMP needs WineCX and D3DMetal" "Set up WineCX and the Game Porting Toolkit in Bridgeplay, then select D3DMetal for Hogwarts Legacy."
+    exit 1
+  fi
+  # The launcher supplies its own game command, Wine library retries and update arguments.
+  game_cwd=$arcane_dir
+  set -- "$arcane_dir/ArcaneMPLauncher.exe"
+  echo "ArcaneMP: launching $1 through steam.exe, client log at $game_cwd/logs/ArcaneMP.log" >> "$log"
+fi
 set -- --args "$shim_exe" "$@"
+if [ "$arcane_mode" = multi ]; then
+  # steam.exe builds its Windows libraryfolders.vdf from steamapps paths.
+  arcane_apps=${STEAM_COMPAT_INSTALL_PATH%/common/*}
+  set -- --env "STEAM_COMPAT_LIBRARY_PATHS=$arcane_apps${STEAM_COMPAT_LIBRARY_PATHS:+:$STEAM_COMPAT_LIBRARY_PATHS}" "$@"
+fi
 for name in $(env | LC_ALL=C sed -nE 's/^(CX_APPLEGPTK_LIBD3DSHARED_PATH|SDL_GAMECONTROLLERCONFIG(_FILE)?|SDL_JOYSTICK_MFI|SDL_JOYSTICK_IOUSBXINPUT|WINE_LARGE_ADDRESS_AWARE|WINE_CPU_TOPOLOGY|CX_FWD_COMPAT_GL_CTX|Steam[A-Za-z0-9]*|(CX_GRAPHICS|D3DM_|DXMT_|DXVK_|FEX_|MVK_|VKD3D_|STAGING_|MTL_|ROSETTA_)[A-Z0-9_]*|NOTPROTON_FRAMEGEN(_[A-Z]+)?|NOTPROTON_PERF_OVERLAY|NOTPROTON_BENCH|NOTPROTON_FPS_LIMIT(_OFF)?|NOTPROTON_SCALING_FILTER|NOTPROTON_SUSTAINED|NOTPROTON_COMMAND_Q|NOTPROTON_QUICK_SETTINGS|NOTPROTON_NGX_SIGNER|NOTPROTON_NVAPI_DRIVER|NOTPROTON_DRIVER_VERSION|NOTPROTON_STDOUT_NULL|NOTPROTON_VSYNC|NOTPROTON_HIDE_WINE_EXPORTS|NOTPROTON_ROCKSTAR_DXGI|CX_ACTIVE_GRAPHICS_BACKEND)=.*/\1/p'); do
   eval "value=\$$name"
   # shellcheck disable=SC2154 # eval assigns value on the line above
