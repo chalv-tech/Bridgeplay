@@ -5,10 +5,12 @@ import BridgeplayUI
 
 @Suite("Download progress label")
 struct DownloadProgressLabelTests {
-    @Test func showsAmountAndRoundsTheEstimateUpToMinutes() {
+    @Test func showsAmountAndRoundsTheEstimateUpToMinutes() throws {
         let label = PinnedDownload.Progress.label(host: "github.com", received: 100_000_000, total: 400_000_000, remaining: 61)
         #expect(label.hasPrefix("Downloading from github.com: 100 MB / 400 MB"))
-        #expect(label.hasSuffix("about 2 minutes left"))
+        // DateComponentsFormatter uses the Mac's region even with an English app.
+        let twoMinutes = try #require(DateComponentsFormatter.localizedString(from: DateComponents(minute: 2), unitsStyle: .full))
+        #expect(label.hasSuffix("about \(twoMinutes) left"))
     }
 
     @Test func leavesTheEstimateOutUntilThereIsOne() {
